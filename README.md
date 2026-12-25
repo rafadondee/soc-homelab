@@ -99,17 +99,17 @@ No caso do `hosts`: o **agente** encontrou os endereços no arquivo, o **server*
 - [x] Windows conectado e enviando informações
 - [x] Primeiro alerta investigado e documentado
 - [x] Primeiro ataque simulado, detectado e documentado
+- [x] Sysmon instalado, para saber qual programa fez cada ação
 
 ## Próximos passos
 
-- [ ] Instalar o Sysmon, para saber qual programa fez cada ação
 - [ ] Simular a criação de um usuário administrador suspeito
-- [ ] Criar minhas próprias regras de detecção
+- [ ] Criar minha primeira regra, para reduzir um alerta repetitivo e inofensivo ([INC-003](incidents/INC-003-powershell-arquivo-temporario.md))
 - [ ] Relacionar os alertas ao MITRE ATT&CK, um catálogo de técnicas usadas por invasores
 
 ## Ferramentas
 
-Wazuh, Ubuntu 24.04, WSL2, Windows 11 e Microsoft Defender.
+Wazuh, Sysmon, Ubuntu 24.04, WSL2, Windows 11 e Microsoft Defender.
 
 ## Aviso
 

@@ -106,6 +106,26 @@ Get-Service WazuhSvc
 
 ![Alertas do Windows chegando ao Wazuh](../evidences/02-agente-windows-alertas.png)
 
+## 5. Sysmon no Windows
+
+O log padrão do Windows mostrou a tentativa de força bruta do INC-002, mas não qual programa a fez. O **Sysmon** registra isso: qual programa abriu qual, que arquivos criou e que conexões fez.
+
+No PowerShell, como administrador, dentro da pasta do projeto:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\instalar-sysmon.ps1
+```
+
+O script baixa o Sysmon da Microsoft, confere a assinatura digital, instala com a configuração da comunidade [SwiftOnSecurity](https://github.com/SwiftOnSecurity/sysmon-config) e adiciona o canal do Sysmon ao agente do Wazuh.
+
+Teste, com comandos que só listam informações:
+
+```powershell
+cmd /c "whoami /all & net user & net localgroup"
+```
+
+Resultado: o Wazuh mostrou a sequência completa, do PowerShell ao `cmd` e do `cmd` ao `net.exe`.
+
 ## Como ligar o laboratório
 
 1. No PowerShell: `wsl -d wazuh-server`
