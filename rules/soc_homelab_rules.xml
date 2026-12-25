@@ -1,0 +1,12 @@
+<!-- Regras proprias do SOC Home Lab. IDs de 100000 a 120000 sao reservados para regras do usuario. -->
+<group name="windows,sysmon,soc_homelab,">
+
+  <!-- INC-003: arquivo temporario que o PowerShell cria para testar se pode executar scripts -->
+  <rule id="100100" level="3">
+    <if_sid>92205</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)^C:[\\]+Windows[\\]+(System32|SysWOW64)[\\]+WindowsPowerShell[\\]+v1\.0[\\]+powershell\.exe$</field>
+    <field name="win.eventdata.targetFilename" type="pcre2">(?i)^C:[\\]+Windows[\\]+SystemTemp[\\]+__PSScriptPolicyTest_\w+\.\w+\.ps1$</field>
+    <description>Arquivo temporario de teste do PowerShell (comportamento esperado, INC-003)</description>
+  </rule>
+
+</group>

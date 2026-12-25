@@ -58,6 +58,16 @@ Na investigação, confirmei que ninguém entrou, qual conta foi atacada e que a
 
 [Leia o relatório completo](incidents/INC-002-forca-bruta.md)
 
+## A primeira regra que criei
+
+Um alerta grave aparecia várias vezes, sempre que o monitoramento reiniciava. Investiguei e vi que era só um arquivo temporário do próprio Windows.
+
+Alarme que toca à toa é perigoso, porque a gente se acostuma e ignora o verdadeiro. Então criei uma regra que diminui a gravidade **só desse caso**. É como avisar o porteiro: "se for o carteiro, só anote; qualquer outra pessoa, me chame".
+
+Depois testei os dois lados: o arquivo inofensivo parou de incomodar, e um arquivo diferente, na mesma pasta, continuou disparando o alarme.
+
+[Leia o relatório completo](incidents/INC-003-powershell-arquivo-temporario.md)
+
 ## O maior desafio até agora
 
 Comecei com uma máquina virtual no VirtualBox, mas ela ficou lenta demais: chegou a levar mais de 14 minutos para ligar.
@@ -100,11 +110,11 @@ No caso do `hosts`: o **agente** encontrou os endereços no arquivo, o **server*
 - [x] Primeiro alerta investigado e documentado
 - [x] Primeiro ataque simulado, detectado e documentado
 - [x] Sysmon instalado, para saber qual programa fez cada ação
+- [x] Primeira regra criada e testada, para reduzir um alerta repetitivo e inofensivo
 
 ## Próximos passos
 
 - [ ] Simular a criação de um usuário administrador suspeito
-- [ ] Criar minha primeira regra, para reduzir um alerta repetitivo e inofensivo ([INC-003](incidents/INC-003-powershell-arquivo-temporario.md))
 - [ ] Relacionar os alertas ao MITRE ATT&CK, um catálogo de técnicas usadas por invasores
 
 ## Ferramentas
