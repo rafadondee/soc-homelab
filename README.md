@@ -48,6 +48,16 @@ O que ficou para mim: **um alerta é uma pergunta, não uma resposta.** O trabal
 
 [Leia o relatório completo](incidents/INC-001-hosts-mcafee.md)
 
+## O primeiro ataque simulado
+
+Depois, eu mesmo fiz o papel do invasor. Simulei uma **força bruta**, que é testar uma senha atrás da outra até acertar: 12 tentativas, com um usuário que não existe.
+
+O Wazuh registrou todas as tentativas. Cada senha errada gerou um alerta leve, porque errar a senha é comum. Mas, ao ver tantas falhas em menos de um segundo, ele juntou os pontos e disparou um alerta mais grave.
+
+Na investigação, confirmei que ninguém entrou, qual conta foi atacada e que a origem era o meu próprio computador.
+
+[Leia o relatório completo](incidents/INC-002-forca-bruta.md)
+
 ## O maior desafio até agora
 
 Comecei com uma máquina virtual no VirtualBox, mas ela ficou lenta demais: chegou a levar mais de 14 minutos para ligar.
@@ -88,11 +98,12 @@ No caso do `hosts`: o **agente** encontrou os endereços no arquivo, o **server*
 - [x] Wazuh instalado e funcionando
 - [x] Windows conectado e enviando informações
 - [x] Primeiro alerta investigado e documentado
+- [x] Primeiro ataque simulado, detectado e documentado
 
 ## Próximos passos
 
 - [ ] Instalar o Sysmon, para saber qual programa fez cada ação
-- [ ] Simular tentativas repetidas de login e investigar os alertas
+- [ ] Simular a criação de um usuário administrador suspeito
 - [ ] Criar minhas próprias regras de detecção
 - [ ] Relacionar os alertas ao MITRE ATT&CK, um catálogo de técnicas usadas por invasores
 
