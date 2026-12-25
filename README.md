@@ -68,6 +68,14 @@ Depois testei os dois lados: o arquivo inofensivo parou de incomodar, e um arqui
 
 [Leia o relatório completo](incidents/INC-003-powershell-arquivo-temporario.md)
 
+## O invasor que queria voltar
+
+No segundo ataque simulado, criei uma conta com nome inocente, `suporte_teste`, e dei a ela poder total de administrador. É o que um invasor faz para garantir a volta, como quem tira uma cópia da chave.
+
+O Wazuh registrou cada passo e deu o nível mais grave, 12, ao momento em que a conta virou administradora. Como havia mais de 2 mil alertas no painel, usei um filtro para achar os seis que contavam a história.
+
+[Leia o relatório completo](incidents/INC-004-conta-administradora.md)
+
 ## O maior desafio até agora
 
 Comecei com uma máquina virtual no VirtualBox, mas ela ficou lenta demais: chegou a levar mais de 14 minutos para ligar.
@@ -111,11 +119,14 @@ No caso do `hosts`: o **agente** encontrou os endereços no arquivo, o **server*
 - [x] Primeiro ataque simulado, detectado e documentado
 - [x] Sysmon instalado, para saber qual programa fez cada ação
 - [x] Primeira regra criada e testada, para reduzir um alerta repetitivo e inofensivo
+- [x] Segundo ataque simulado: conta suspeita transformada em administradora
+- [x] Casos relacionados ao [MITRE ATT&CK](docs/mitre-attack.md), um catálogo de técnicas usadas por invasores
 
 ## Próximos passos
 
-- [ ] Simular a criação de um usuário administrador suspeito
-- [ ] Relacionar os alertas ao MITRE ATT&CK, um catálogo de técnicas usadas por invasores
+- [ ] Vigiar alterações em arquivos importantes, como o `hosts`
+- [ ] Levar o servidor para a nuvem, para não depender do meu computador
+- [ ] Montar um ambiente de empresa, com Windows Server e Active Directory
 
 ## Ferramentas
 
